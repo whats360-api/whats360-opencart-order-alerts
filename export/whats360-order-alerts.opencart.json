@@ -1,0 +1,79 @@
+{
+  "entity": "whats360-order-alerts",
+  "platform": "OpenCart",
+  "type": "module",
+  "name": "Whats360 Order Alerts",
+  "code": "whats_order_alerts",
+  "version": "1.0.0",
+  "author": "Whats360",
+  "link": "https://whats360.live",
+  "compatibility": {
+    "opencart_4": "4.x",
+    "opencart_3": "3.0.x"
+  },
+  "packages": [
+    {
+      "platform_version": "4.x",
+      "file": "whats_order_alerts.ocmod.zip",
+      "bytes": 12493,
+      "sha256": "87ad5ee59b706d40c406597f7521eb79532769b8a7fd013779b221e642399ada",
+      "entries": [
+        "install.json",
+        "admin/controller/module/whats_order_alerts.php",
+        "admin/language/en-gb/module/whats_order_alerts.php",
+        "admin/language/ar/module/whats_order_alerts.php",
+        "admin/view/template/module/whats_order_alerts.twig",
+        "catalog/controller/module/whats_order_alerts.php",
+        "catalog/model/module/whats_order_alerts.php"
+      ]
+    },
+    {
+      "platform_version": "3.0.x",
+      "file": "whats_order_alerts_oc3.ocmod.zip",
+      "bytes": 14385,
+      "sha256": "245abc0ad6bc71b4bd47475a135c28a7c4a158402207ba6e283aff51d1312b97",
+      "entries": [
+        "upload/admin/controller/extension/module/whats_order_alerts.php",
+        "upload/admin/language/en-gb/extension/module/whats_order_alerts.php",
+        "upload/admin/language/ar/extension/module/whats_order_alerts.php",
+        "upload/admin/view/template/extension/module/whats_order_alerts.twig",
+        "upload/catalog/controller/extension/module/whats_order_alerts.php",
+        "upload/catalog/model/extension/module/whats_order_alerts.php"
+      ]
+    }
+  ],
+  "settings": [
+    {"key": "module_whats_order_alerts_status", "type": "boolean", "default": false, "secret": false},
+    {"key": "module_whats_order_alerts_token", "type": "string", "default": "", "secret": true, "note": "value stored per store in the merchant database; never exported"},
+    {"key": "module_whats_order_alerts_instance_id", "type": "string", "default": "", "secret": false},
+    {"key": "module_whats_order_alerts_admin_number", "type": "string", "default": "", "secret": false, "note": "merchant's own alert number; not set by the package"},
+    {"key": "module_whats_order_alerts_new_order", "type": "boolean", "default": true, "secret": false},
+    {"key": "module_whats_order_alerts_status_change", "type": "boolean", "default": true, "secret": false},
+    {"key": "module_whats_order_alerts_customer_notify", "type": "boolean", "default": false, "secret": false},
+    {"key": "module_whats_order_alerts_statuses", "type": "array", "default": [], "secret": false},
+    {"key": "module_whats_order_alerts_template", "type": "text", "default": "New order #{order_id} at {store}\nCustomer: {firstname} {lastname}\nTotal: {total}\nStatus: {status}\nItems:\n{products}", "secret": false},
+    {"key": "module_whats_order_alerts_api_url", "type": "string", "default": "https://whats360.live/api/v1", "secret": false}
+  ],
+  "events": {
+    "opencart_4": [
+      {"code": "whats_order_alerts_order_add", "trigger": "catalog/model/checkout/order.addOrder/after", "action": "extension/whats_order_alerts/module/whats_order_alerts.orderAdd"},
+      {"code": "whats_order_alerts_order_history", "trigger": "catalog/model/checkout/order.addHistory/after", "action": "extension/whats_order_alerts/module/whats_order_alerts.orderHistory"}
+    ],
+    "opencart_3": [
+      {"code": "whats_order_alerts_order_add", "trigger": "catalog/model/checkout/order/addOrder/after", "action": "extension/module/whats_order_alerts/orderAdd"},
+      {"code": "whats_order_alerts_order_history", "trigger": "catalog/model/checkout/order/addOrderHistory/after", "action": "extension/module/whats_order_alerts/orderHistory"}
+    ]
+  },
+  "api": {
+    "base_url": "https://whats360.live/api/v1",
+    "endpoints": {
+      "device_status": "GET /instances/status",
+      "qr_page": "GET /instances/qr-page",
+      "send_text": "GET /send-text"
+    },
+    "auth": "token query parameter supplied by the merchant at configuration time"
+  },
+  "uninstall": "removes the two events; stored settings remain",
+  "contains_credentials": false,
+  "contains_real_phone_numbers": false
+}
