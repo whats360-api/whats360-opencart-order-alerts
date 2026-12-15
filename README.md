@@ -9,6 +9,10 @@ The extension is a module: a merchant installs the package, pastes a Whats360 AP
 - Languages: English (`en-gb`) and Arabic (`ar`)
 - Author: Whats360 — https://whats360.live
 
+**Icon (256×256):** https://raw.githubusercontent.com/whats360-api/whats360-opencart-order-alerts/main/1-icon-256.png
+
+**Marketplace listing:** placeholder — the OpenCart Marketplace page goes here once the seller account is approved. Not published yet.
+
 ## Download
 
 | Package | File | Size | sha256 | Link |
