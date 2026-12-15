@@ -1,0 +1,24 @@
+name: finalize
+on:
+  push:
+    paths:
+      - '.github/workflows/finalize.yml'
+permissions:
+  contents: write
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move final files into place
+        run: |
+          set -e
+          for f in *-whats_order_alerts_oc3.ocmod.zip; do git mv -f "$f" export/whats_order_alerts_oc3.ocmod.zip; done
+          for f in *-whats_order_alerts.ocmod.zip; do git mv -f "$f" export/whats_order_alerts.ocmod.zip; done
+          for f in *-LICENSE; do git mv -f "$f" LICENSE; done
+          git rm -f .github/workflows/finalize.yml
+          git config user.name whats360-api
+          git config user.email info@whats360.live
+          git add -A
+          git commit -m "Publish final 1.0.1 packages, LICENSE, and tidy paths"
+          git push
