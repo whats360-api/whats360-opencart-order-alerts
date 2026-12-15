@@ -11,8 +11,8 @@
     "opencart_3": "3.0.x"
   },
   "packages": {
-    "opencart_4": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts.ocmod.zip",
-    "opencart_3": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts_oc3.ocmod.zip"
+    "opencart_4": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.1/whats_order_alerts.ocmod.zip",
+    "opencart_3": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.1/whats_order_alerts_oc3.ocmod.zip"
   },
   "languages": ["en-gb", "ar"],
   "settings": [
