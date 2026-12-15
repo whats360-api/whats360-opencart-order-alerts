@@ -1,7 +1,7 @@
 {
   "name": "Whats360 Order Alerts",
   "code": "whats_order_alerts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Whats360",
   "link": "https://whats360.live",
   "platform": "OpenCart",
@@ -14,28 +14,111 @@
     "opencart_4": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.1/whats_order_alerts.ocmod.zip",
     "opencart_3": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.1/whats_order_alerts_oc3.ocmod.zip"
   },
-  "languages": ["en-gb", "ar"],
-  "settings": [
-    {"key": "module_whats_order_alerts_status", "type": "boolean", "default": 0, "label": "Status"},
-    {"key": "module_whats_order_alerts_token", "type": "string", "default": "", "label": "Whats360 API token", "required_when_enabled": true},
-    {"key": "module_whats_order_alerts_instance_id", "type": "string", "default": "", "label": "Device (instance) ID", "required_when_enabled": true},
-    {"key": "module_whats_order_alerts_admin_number", "type": "string", "default": "", "label": "Alert number", "validation": "digits only, 8 to 20 digits, country code included"},
-    {"key": "module_whats_order_alerts_new_order", "type": "boolean", "default": 1, "label": "Send on new order"},
-    {"key": "module_whats_order_alerts_status_change", "type": "boolean", "default": 1, "label": "Send on order status change"},
-    {"key": "module_whats_order_alerts_customer_notify", "type": "boolean", "default": 0, "label": "Also message the customer"},
-    {"key": "module_whats_order_alerts_statuses", "type": "array", "default": [], "label": "Only these statuses", "note": "empty means every status change"},
-    {"key": "module_whats_order_alerts_template", "type": "text", "default": "New order #{order_id} at {store}\nCustomer: {firstname} {lastname}\nTotal: {total}\nStatus: {status}\nItems:\n{products}", "label": "Message template"},
-    {"key": "module_whats_order_alerts_api_url", "type": "string", "default": "https://whats360.live/api/v1", "label": "API base URL"}
+  "languages": [
+    "en-gb",
+    "ar"
   ],
-  "placeholders": ["{order_id}", "{store}", "{firstname}", "{lastname}", "{telephone}", "{total}", "{status}", "{products}", "{date}"],
+  "settings": [
+    {
+      "key": "module_whats_order_alerts_status",
+      "type": "boolean",
+      "default": 0,
+      "label": "Status"
+    },
+    {
+      "key": "module_whats_order_alerts_token",
+      "type": "string",
+      "default": "",
+      "label": "Whats360 API token",
+      "required_when_enabled": true
+    },
+    {
+      "key": "module_whats_order_alerts_instance_id",
+      "type": "string",
+      "default": "",
+      "label": "Device (instance) ID",
+      "required_when_enabled": true
+    },
+    {
+      "key": "module_whats_order_alerts_admin_number",
+      "type": "string",
+      "default": "",
+      "label": "Alert number",
+      "validation": "digits only, 8 to 20 digits, country code included"
+    },
+    {
+      "key": "module_whats_order_alerts_new_order",
+      "type": "boolean",
+      "default": 1,
+      "label": "Send on new order"
+    },
+    {
+      "key": "module_whats_order_alerts_status_change",
+      "type": "boolean",
+      "default": 1,
+      "label": "Send on order status change"
+    },
+    {
+      "key": "module_whats_order_alerts_customer_notify",
+      "type": "boolean",
+      "default": 0,
+      "label": "Also message the customer"
+    },
+    {
+      "key": "module_whats_order_alerts_statuses",
+      "type": "array",
+      "default": [],
+      "label": "Only these statuses",
+      "note": "empty means every status change"
+    },
+    {
+      "key": "module_whats_order_alerts_template",
+      "type": "text",
+      "default": "New order #{order_id} at {store}\nCustomer: {firstname} {lastname}\nTotal: {total}\nStatus: {status}\nItems:\n{products}",
+      "label": "Message template"
+    },
+    {
+      "key": "module_whats_order_alerts_api_url",
+      "type": "string",
+      "default": "https://whats360.live/api/v1",
+      "label": "API base URL"
+    }
+  ],
+  "placeholders": [
+    "{order_id}",
+    "{store}",
+    "{firstname}",
+    "{lastname}",
+    "{telephone}",
+    "{total}",
+    "{status}",
+    "{products}",
+    "{date}"
+  ],
   "events": {
     "opencart_4": [
-      {"code": "whats_order_alerts_order_add", "trigger": "catalog/model/checkout/order.addOrder/after", "action": "extension/whats_order_alerts/module/whats_order_alerts.orderAdd"},
-      {"code": "whats_order_alerts_order_history", "trigger": "catalog/model/checkout/order.addHistory/after", "action": "extension/whats_order_alerts/module/whats_order_alerts.orderHistory"}
+      {
+        "code": "whats_order_alerts_order_add",
+        "trigger": "catalog/model/checkout/order.addOrder/after",
+        "action": "extension/whats_order_alerts/module/whats_order_alerts.orderAdd"
+      },
+      {
+        "code": "whats_order_alerts_order_history",
+        "trigger": "catalog/model/checkout/order.addHistory/after",
+        "action": "extension/whats_order_alerts/module/whats_order_alerts.orderHistory"
+      }
     ],
     "opencart_3": [
-      {"code": "whats_order_alerts_order_add", "trigger": "catalog/model/checkout/order/addOrder/after", "action": "extension/module/whats_order_alerts/orderAdd"},
-      {"code": "whats_order_alerts_order_history", "trigger": "catalog/model/checkout/order/addOrderHistory/after", "action": "extension/module/whats_order_alerts/orderHistory"}
+      {
+        "code": "whats_order_alerts_order_add",
+        "trigger": "catalog/model/checkout/order/addOrder/after",
+        "action": "extension/module/whats_order_alerts/orderAdd"
+      },
+      {
+        "code": "whats_order_alerts_order_history",
+        "trigger": "catalog/model/checkout/order/addOrderHistory/after",
+        "action": "extension/module/whats_order_alerts/orderHistory"
+      }
     ]
   },
   "api": {
@@ -65,5 +148,6 @@
       "upload/catalog/controller/extension/module/whats_order_alerts.php",
       "upload/catalog/model/extension/module/whats_order_alerts.php"
     ]
-  }
+  },
+  "license": "Proprietary - free to use on your own OpenCart store; no copying, modification or redistribution without written permission. See LICENSE."
 }
