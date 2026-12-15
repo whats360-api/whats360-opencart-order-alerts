@@ -15,9 +15,9 @@
     {
       "platform_version": "4.x",
       "file": "whats_order_alerts.ocmod.zip",
-      "url": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts.ocmod.zip",
-      "bytes": 12493,
-      "sha256": "87ad5ee59b706d40c406597f7521eb79532769b8a7fd013779b221e642399ada",
+      "url": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.1/whats_order_alerts.ocmod.zip",
+      "bytes": 15405,
+      "sha256": "10c54ab72f80ebebe1153174e28e1a5d6499e238db53376ea217bf85ab99e157",
       "entries": [
         "install.json",
         "admin/controller/module/whats_order_alerts.php",
@@ -31,9 +31,9 @@
     {
       "platform_version": "3.0.x",
       "file": "whats_order_alerts_oc3.ocmod.zip",
-      "url": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts_oc3.ocmod.zip",
-      "bytes": 14385,
-      "sha256": "245abc0ad6bc71b4bd47475a135c28a7c4a158402207ba6e283aff51d1312b97",
+      "url": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.1/whats_order_alerts_oc3.ocmod.zip",
+      "bytes": 9824,
+      "sha256": "3571505469561afb7f840c3298348d347b362147e24981b9acf639d9c005e192",
       "entries": [
         "upload/admin/controller/extension/module/whats_order_alerts.php",
         "upload/admin/language/en-gb/extension/module/whats_order_alerts.php",
