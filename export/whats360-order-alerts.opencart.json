@@ -15,6 +15,7 @@
     {
       "platform_version": "4.x",
       "file": "whats_order_alerts.ocmod.zip",
+      "url": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts.ocmod.zip",
       "bytes": 12493,
       "sha256": "87ad5ee59b706d40c406597f7521eb79532769b8a7fd013779b221e642399ada",
       "entries": [
@@ -30,6 +31,7 @@
     {
       "platform_version": "3.0.x",
       "file": "whats_order_alerts_oc3.ocmod.zip",
+      "url": "https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts_oc3.ocmod.zip",
       "bytes": 14385,
       "sha256": "245abc0ad6bc71b4bd47475a135c28a7c4a158402207ba6e283aff51d1312b97",
       "entries": [
