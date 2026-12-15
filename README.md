@@ -1,0 +1,90 @@
+# Whats360 Order Alerts for OpenCart
+
+WhatsApp order alerts for OpenCart, sent from the merchant's own WhatsApp number through the Whats360 API. No Meta Cloud API account and no per-message fee.
+
+The extension is a module: a merchant installs the package, pastes a Whats360 API token and a device ID, links a WhatsApp device by QR once, and every new order (and, if wanted, every status change) arrives as a WhatsApp message on the merchant's phone.
+
+- Version: **1.0.0**
+- Platforms: OpenCart **4.x** (`export/whats_order_alerts.ocmod.zip`) and OpenCart **3.0.x** (`export/whats_order_alerts_oc3.ocmod.zip`)
+- Languages: English (`en-gb`) and Arabic (`ar`)
+- Author: Whats360 — https://whats360.live
+
+## Requirements
+
+- OpenCart 4.x or 3.0.x.
+- PHP with the cURL extension (both packages use cURL with TLS verification).
+- A Whats360 account with an API token and a device (instance) ID.
+- Outbound HTTPS from the store server to `https://whats360.live`.
+
+## Install
+
+**OpenCart 4.x**
+
+1. **Extensions → Installer → Upload** `whats_order_alerts.ocmod.zip`.
+2. **Extensions → Modules → Whats360 Order Alerts → Install**.
+3. **Edit** it, fill the fields, save.
+
+**OpenCart 3.0.x**
+
+1. **Extensions → Installer → Upload** `whats_order_alerts_oc3.ocmod.zip`.
+2. **Extensions → Modules → Whats360 Order Alerts → Install**.
+3. **Edit** it, fill the fields, save.
+
+Installing registers two order events. Uninstalling removes those two events; the saved settings stay in the database.
+
+## Configure
+
+| Field | What it is |
+| --- | --- |
+| Status | Enables the module. |
+| Whats360 API token | Token from the Whats360 dashboard. Stored in the store's own database. |
+| Device (instance) ID | The linked WhatsApp device that sends the alerts. |
+| Alert number | Number that receives the alerts, digits with country code. Empty means customers only. |
+| Send on new order | Alert when an order is created. |
+| Send on order status change | Alert when a status history row is added. |
+| Only these statuses | Limit status-change alerts to the selected statuses. Empty means all. |
+| Also message the customer | Send the same message to the order's telephone number. |
+| Message template | One message per order, with placeholders. |
+| API base URL | Change only if Whats360 gives a different endpoint. |
+
+Use **Test connection** to check the token and the device, and **Open QR to link device** to link the WhatsApp number once.
+
+## Message placeholders
+
+`{order_id}` `{store}` `{firstname}` `{lastname}` `{telephone}` `{total}` `{status}` `{products}` `{date}`
+
+## How the alerts fire
+
+- **New order**: after `order.addOrder` (4.x) / `order/addOrder` (3.x).
+- **Status change**: after `order.addHistory` (4.x) / `order/addOrderHistory` (3.x). The first history row is skipped when new-order alerts are on, so one order is never sent twice.
+- Recipients: the alert number and, if enabled, the customer's telephone. Numbers are normalised to `<digits>@s.whatsapp.net` and de-duplicated.
+- A failed send is written to the store error log and never blocks the checkout.
+
+## API calls used
+
+```
+GET {base}/instances/status?token=…&instance_id=…      (Test connection)
+GET {base}/instances/qr-page?token=…&instance_id=…     (Link device)
+GET {base}/send-text?token=…&instance_id=…&jid=…&msg=…  (Send)
+```
+
+Default base: `https://whats360.live/api/v1`.
+
+## Documentation
+
+- [Settings screen](docs/en/settings-screen.md) · [الإعدادات](docs/ar/settings-screen.md)
+- [Test connection](docs/en/test-connection.md) · [اختبار الاتصال](docs/ar/test-connection.md)
+- [Link the device (QR)](docs/en/link-device-qr.md) · [ربط الجهاز](docs/ar/link-device-qr.md)
+- [Order alerts](docs/en/order-alerts.md) · [تنبيهات الطلبات](docs/ar/order-alerts.md)
+
+## Repository layout
+
+```
+manifest.json            extension manifest: settings, events, endpoints, packages
+docs/en, docs/ar         one page per screen and action
+export/                  the two installable packages and the entity export (JSON)
+```
+
+## Support
+
+Whats360 — https://whats360.live
