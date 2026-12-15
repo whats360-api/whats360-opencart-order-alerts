@@ -1,0 +1,69 @@
+{
+  "name": "Whats360 Order Alerts",
+  "code": "whats_order_alerts",
+  "version": "1.0.0",
+  "author": "Whats360",
+  "link": "https://whats360.live",
+  "platform": "OpenCart",
+  "type": "module",
+  "compatibility": {
+    "opencart_4": "4.x",
+    "opencart_3": "3.0.x"
+  },
+  "packages": {
+    "opencart_4": "export/whats_order_alerts.ocmod.zip",
+    "opencart_3": "export/whats_order_alerts_oc3.ocmod.zip"
+  },
+  "languages": ["en-gb", "ar"],
+  "settings": [
+    {"key": "module_whats_order_alerts_status", "type": "boolean", "default": 0, "label": "Status"},
+    {"key": "module_whats_order_alerts_token", "type": "string", "default": "", "label": "Whats360 API token", "required_when_enabled": true},
+    {"key": "module_whats_order_alerts_instance_id", "type": "string", "default": "", "label": "Device (instance) ID", "required_when_enabled": true},
+    {"key": "module_whats_order_alerts_admin_number", "type": "string", "default": "", "label": "Alert number", "validation": "digits only, 8 to 20 digits, country code included"},
+    {"key": "module_whats_order_alerts_new_order", "type": "boolean", "default": 1, "label": "Send on new order"},
+    {"key": "module_whats_order_alerts_status_change", "type": "boolean", "default": 1, "label": "Send on order status change"},
+    {"key": "module_whats_order_alerts_customer_notify", "type": "boolean", "default": 0, "label": "Also message the customer"},
+    {"key": "module_whats_order_alerts_statuses", "type": "array", "default": [], "label": "Only these statuses", "note": "empty means every status change"},
+    {"key": "module_whats_order_alerts_template", "type": "text", "default": "New order #{order_id} at {store}\nCustomer: {firstname} {lastname}\nTotal: {total}\nStatus: {status}\nItems:\n{products}", "label": "Message template"},
+    {"key": "module_whats_order_alerts_api_url", "type": "string", "default": "https://whats360.live/api/v1", "label": "API base URL"}
+  ],
+  "placeholders": ["{order_id}", "{store}", "{firstname}", "{lastname}", "{telephone}", "{total}", "{status}", "{products}", "{date}"],
+  "events": {
+    "opencart_4": [
+      {"code": "whats_order_alerts_order_add", "trigger": "catalog/model/checkout/order.addOrder/after", "action": "extension/whats_order_alerts/module/whats_order_alerts.orderAdd"},
+      {"code": "whats_order_alerts_order_history", "trigger": "catalog/model/checkout/order.addHistory/after", "action": "extension/whats_order_alerts/module/whats_order_alerts.orderHistory"}
+    ],
+    "opencart_3": [
+      {"code": "whats_order_alerts_order_add", "trigger": "catalog/model/checkout/order/addOrder/after", "action": "extension/module/whats_order_alerts/orderAdd"},
+      {"code": "whats_order_alerts_order_history", "trigger": "catalog/model/checkout/order/addOrderHistory/after", "action": "extension/module/whats_order_alerts/orderHistory"}
+    ]
+  },
+  "api": {
+    "base_url": "https://whats360.live/api/v1",
+    "endpoints": {
+      "device_status": "GET /instances/status?token={token}&instance_id={instance_id}",
+      "qr_page": "GET /instances/qr-page?token={token}&instance_id={instance_id}",
+      "send_text": "GET /send-text?token={token}&instance_id={instance_id}&jid={jid}&msg={message}"
+    }
+  },
+  "uninstall": "Removes the two order events. Stored settings are kept.",
+  "files": {
+    "opencart_4": [
+      "install.json",
+      "admin/controller/module/whats_order_alerts.php",
+      "admin/language/en-gb/module/whats_order_alerts.php",
+      "admin/language/ar/module/whats_order_alerts.php",
+      "admin/view/template/module/whats_order_alerts.twig",
+      "catalog/controller/module/whats_order_alerts.php",
+      "catalog/model/module/whats_order_alerts.php"
+    ],
+    "opencart_3": [
+      "upload/admin/controller/extension/module/whats_order_alerts.php",
+      "upload/admin/language/en-gb/extension/module/whats_order_alerts.php",
+      "upload/admin/language/ar/extension/module/whats_order_alerts.php",
+      "upload/admin/view/template/extension/module/whats_order_alerts.twig",
+      "upload/catalog/controller/extension/module/whats_order_alerts.php",
+      "upload/catalog/model/extension/module/whats_order_alerts.php"
+    ]
+  }
+}
