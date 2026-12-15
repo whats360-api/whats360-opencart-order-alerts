@@ -1,0 +1,26 @@
+name: rewrite-authors
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rewrite emails and remove this workflow
+        run: |
+          set -e
+          git config user.name "whats360-api"
+          git config user.email "info@whats360.live"
+          FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f \
+            --env-filter 'export GIT_AUTHOR_EMAIL=info@whats360.live GIT_COMMITTER_EMAIL=info@whats360.live' \
+            --tag-name-filter cat -- --branches --tags
+          git rm -q .github/workflows/rewrite-authors.yml
+          git commit -q -m "chore: remove temporary email rewrite workflow"
+          git push --force origin HEAD:main
+          git push --force origin --tags
