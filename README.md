@@ -5,9 +5,18 @@ WhatsApp order alerts for OpenCart, sent from the merchant's own WhatsApp number
 The extension is a module: a merchant installs the package, pastes a Whats360 API token and a device ID, links a WhatsApp device by QR once, and every new order (and, if wanted, every status change) arrives as a WhatsApp message on the merchant's phone.
 
 - Version: **1.0.0**
-- Platforms: OpenCart **4.x** (`export/whats_order_alerts.ocmod.zip`) and OpenCart **3.0.x** (`export/whats_order_alerts_oc3.ocmod.zip`)
+- Platforms: OpenCart **4.x** (`whats_order_alerts.ocmod.zip`) and OpenCart **3.0.x** (`whats_order_alerts_oc3.ocmod.zip`) — both attached to [release v1.0.0](https://github.com/whats360-api/whats360-opencart-order-alerts/releases/tag/v1.0.0)
 - Languages: English (`en-gb`) and Arabic (`ar`)
 - Author: Whats360 — https://whats360.live
+
+## Download
+
+| Package | File | Size | sha256 | Link |
+| --- | --- | --- | --- | --- |
+| OpenCart 4.x | `whats_order_alerts.ocmod.zip` | 12,493 bytes | `87ad5ee59b706d40c406597f7521eb79532769b8a7fd013779b221e642399ada` | [download](https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts.ocmod.zip) |
+| OpenCart 3.0.x | `whats_order_alerts_oc3.ocmod.zip` | 14,385 bytes | `245abc0ad6bc71b4bd47475a135c28a7c4a158402207ba6e283aff51d1312b97` | [download](https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts_oc3.ocmod.zip) |
+
+Both files are also the assets of [release v1.0.0](https://github.com/whats360-api/whats360-opencart-order-alerts/releases/tag/v1.0.0). The 4.x package must keep the name `whats_order_alerts.ocmod.zip`: the file name is the extension code that OpenCart 4.1 installs.
 
 ## Requirements
 
@@ -82,7 +91,7 @@ Default base: `https://whats360.live/api/v1`.
 ```
 manifest.json            extension manifest: settings, events, endpoints, packages
 docs/en, docs/ar         one page per screen and action
-export/                  the two installable packages and the entity export (JSON)
+export/                  entity export (JSON); the two installable packages are the release assets
 ```
 
 ## Support
