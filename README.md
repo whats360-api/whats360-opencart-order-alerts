@@ -9,7 +9,7 @@ The extension is a module: a merchant installs the package, pastes a Whats360 AP
 - Languages: English (`en-gb`) and Arabic (`ar`)
 - Author: Whats360 — https://whats360.live
 
-**Icon (256×256):** https://raw.githubusercontent.com/whats360-api/whats360-opencart-order-alerts/main/1-icon-256.png
+**Icon (256×256):** https://raw.githubusercontent.com/whats360-api/whats360-opencart-order-alerts/main/assets/icon-256.png
 
 **Marketplace listing:** placeholder — the OpenCart Marketplace page goes here once the seller account is approved. Not published yet.
 
@@ -21,6 +21,15 @@ The extension is a module: a merchant installs the package, pastes a Whats360 AP
 | OpenCart 3.0.x | `whats_order_alerts_oc3.ocmod.zip` | 14,385 bytes | `245abc0ad6bc71b4bd47475a135c28a7c4a158402207ba6e283aff51d1312b97` | [download](https://github.com/whats360-api/whats360-opencart-order-alerts/releases/download/v1.0.0/whats_order_alerts_oc3.ocmod.zip) |
 
 Both files are also the assets of [release v1.0.0](https://github.com/whats360-api/whats360-opencart-order-alerts/releases/tag/v1.0.0). The 4.x package must keep the name `whats_order_alerts.ocmod.zip`: the file name is the extension code that OpenCart 4.1 installs.
+
+## Guide PDF / ملف الشرح
+
+Arabic step-by-step guide, 10 pages.
+
+- File: `docs/whats360-order-alerts-guide-ar.pdf`
+- Size: 428,660 bytes
+- sha256: `c263fe2dd8bd23ee329508bff4360bee0cb91abdcfadf9768d660873fe936b3d`
+- Raw link: https://raw.githubusercontent.com/whats360-api/whats360-opencart-order-alerts/main/docs/whats360-order-alerts-guide-ar.pdf
 
 ## Requirements
 
@@ -95,7 +104,9 @@ Default base: `https://whats360.live/api/v1`.
 ```
 manifest.json            extension manifest: settings, events, endpoints, packages
 docs/en, docs/ar         one page per screen and action
-export/                  entity export (JSON); the two installable packages are the release assets
+export/                  the two installable packages and the entity export (JSON)
+assets/icon-256.png      extension icon, 256x256
+docs/whats360-order-alerts-guide-ar.pdf   Arabic guide, 10 pages
 ```
 
 ## Support
