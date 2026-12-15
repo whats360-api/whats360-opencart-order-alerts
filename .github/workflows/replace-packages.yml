@@ -1,0 +1,22 @@
+name: replace-packages
+on:
+  push:
+    paths:
+      - '.github/workflows/replace-packages.yml'
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace packages
+        run: |
+          set -e
+          git mv -f 2-whats_order_alerts_oc3.ocmod.zip export/whats_order_alerts_oc3.ocmod.zip
+          git mv -f 1-whats_order_alerts.ocmod.zip export/whats_order_alerts.ocmod.zip
+          git config user.name whats360-api
+          git config user.email info@whats360.live
+          git add -A
+          git commit -m "Replace export packages with the final 4.1 and 3.x builds"
+          git push
